@@ -47,15 +47,23 @@ object OpDye : SpellAction {
 		}
 	}
 
-	private data class BlockSpell(val position: BlockPos, val old: BlockState, val result: Block) : RenderedSpell {
+	private data class BlockSpell(val pos: BlockPos, val oldState: BlockState, val newBlock: Block) : RenderedSpell {
 		override fun cast(env: CastingEnvironment) {
-			var newState = result.defaultState
-			old.properties.filter(newState.properties::contains).forEach {
+			var newState = newBlock.defaultState
+			oldState.properties.filter(newState.properties::contains).forEach {
 				@Suppress("UNCHECKED_CAST")
 				val prop = it as Property<Comparable<Any>>
-				newState = newState.with(prop, old.get(prop))
+				newState = newState.with(prop, oldState.get(prop))
 			}
-			env.world.setBlockState(position, newState)
+			val oldNbt = env.world.getBlockEntity(pos)?.createNbt()
+			env.world.removeBlockEntity(pos)
+			env.world.setBlockState(pos, newState)
+			if (oldNbt != null) {
+				env.world.getBlockEntity(pos)?.let { newEntity ->
+					newEntity.readNbt(oldNbt)
+					newEntity.markDirty()
+				}
+			}
 		}
 	}
 }
