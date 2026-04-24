@@ -37,6 +37,8 @@ class PigmentIota(pigment: FrozenPigment) : Iota(TYPE, pigment) {
 	}
 }
 
+inline val FrozenPigment.asActionResult get() = listOf(PigmentIota(this))
+
 fun List<Iota>.getPigment(idx: Int, argc: Int = 0): FrozenPigment {
 	val x = this.getOrElse(idx) { throw MishapNotEnoughArgs(idx + 1, this.size) }
 	if (x is PigmentIota)

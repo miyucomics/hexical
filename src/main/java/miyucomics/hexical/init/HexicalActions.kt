@@ -180,8 +180,8 @@ object HexicalActions {
 		register("autograph", "eeeeeww", HexDir.WEST, OpAutograph)
 		register("has_autograph", "wwqqqqqaw", HexDir.NORTH_EAST, OpHasAutograph)
 
-		register("get_dye", "weedwa", HexDir.NORTH_EAST, OpGetDye)
-		register("dye", "dwaqqw", HexDir.NORTH_WEST, OpDye)
+		register("get_dye", "dwaqqw", HexDir.NORTH_WEST, OpGetDye)
+		register("dye", "weedwa", HexDir.NORTH_EAST, OpDye)
 		register("translate_dye", "wdwwaawwewdwwewwdwwe", HexDir.EAST, OpTranslateDye)
 
 		register("magic_missile", "qaqww", HexDir.WEST, OpMagicMissile)
