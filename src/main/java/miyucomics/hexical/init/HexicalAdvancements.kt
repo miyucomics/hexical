@@ -16,6 +16,7 @@ object HexicalAdvancements {
 	val AR: SpecklikeCriterion = Criteria.register(SpecklikeCriterion())
 	val CONJURE_CAKE: ConjureCakeCriterion = Criteria.register(ConjureCakeCriterion())
 	val HEXTITO_QUINE: HextitoQuineCriterion = Criteria.register(HextitoQuineCriterion())
+	val TRANSITION_SHEEP: TransitionSheepCriterion = Criteria.register(TransitionSheepCriterion())
 	val WISH: WishCriterion = Criteria.register(WishCriterion())
 
 	val EVOCATION_STATISTIC: Identifier = HexicalMain.id("evocation")
@@ -46,6 +47,11 @@ class HextitoQuineCriterion : BaseCriterion<HextitoQuineCriterion.Condition>(Hex
 class SpecklikeCriterion : BaseCriterion<SpecklikeCriterion.Condition>(HexicalMain.id("specklike")) {
 	override fun createCondition() = Condition()
 	class Condition : BaseCondition(HexicalMain.id("specklike"))
+}
+
+class TransitionSheepCriterion : BaseCriterion<TransitionSheepCriterion.Condition>(HexicalMain.id("transition_sheep")) {
+	override fun createCondition() = Condition()
+	class Condition : BaseCondition(HexicalMain.id("transition_sheep"))
 }
 
 class WishCriterion : BaseCriterion<WishCriterion.Condition>(HexicalMain.id("wish")) {

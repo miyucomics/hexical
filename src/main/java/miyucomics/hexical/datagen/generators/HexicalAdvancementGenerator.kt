@@ -55,6 +55,7 @@ class HexicalAdvancementGenerator(generator: FabricDataOutput) : FabricAdvanceme
 
 		registerAdvancement("hextito_quine", HexicalItems.HEXTITO_ITEM, HextitoQuineCriterion.Condition())
 		registerAdvancement("specklike", Items.BEACON, SpecklikeCriterion.Condition())
+		registerAdvancement("transition_sheep", Items.TOTEM_OF_UNDYING, TransitionSheepCriterion.Condition())
 
 		registerAdvancement("acquire_hand_lamp", HexicalItems.HAND_LAMP_ITEM, InventoryChangedCriterion.Conditions.items(HexicalItems.HAND_LAMP_ITEM)).also {
 			registerAdvancement("wish", Items.ENCHANTED_BOOK, WishCriterion.Condition(), parent = it)

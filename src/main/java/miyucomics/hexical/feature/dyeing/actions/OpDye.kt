@@ -4,6 +4,7 @@ import at.petrak.hexcasting.api.casting.ParticleSpray
 import at.petrak.hexcasting.api.casting.RenderedSpell
 import at.petrak.hexcasting.api.casting.castables.SpellAction
 import at.petrak.hexcasting.api.casting.eval.CastingEnvironment
+import at.petrak.hexcasting.api.casting.eval.env.PlayerBasedCastEnv
 import at.petrak.hexcasting.api.casting.getBlockPos
 import at.petrak.hexcasting.api.casting.getEntity
 import at.petrak.hexcasting.api.casting.iota.EntityIota
@@ -12,10 +13,13 @@ import at.petrak.hexcasting.api.casting.iota.Vec3Iota
 import at.petrak.hexcasting.api.casting.mishaps.MishapInvalidIota
 import at.petrak.hexcasting.api.misc.MediaConstants
 import miyucomics.hexical.feature.dyeing.*
+import miyucomics.hexical.init.HexicalAdvancements
 import net.minecraft.block.Block
 import net.minecraft.block.BlockState
 import net.minecraft.entity.Entity
+import net.minecraft.entity.passive.SheepEntity
 import net.minecraft.state.property.Property
+import net.minecraft.util.DyeColor
 import net.minecraft.util.math.BlockPos
 import net.minecraft.util.math.Vec3d
 
@@ -43,6 +47,8 @@ object OpDye : SpellAction {
 
 	private data class EntitySpell(val entity: Entity, val dye: DyeOption, val handler: DyeEntityHandler<*>) : RenderedSpell {
 		override fun cast(env: CastingEnvironment) {
+			if (env is PlayerBasedCastEnv && entity is SheepEntity && entity.color == DyeColor.BLUE && dye == DyeOption.RED)
+				HexicalAdvancements.TRANSITION_SHEEP.trigger(env.caster!!)
 			handler.applyTo(entity, dye)
 		}
 	}
