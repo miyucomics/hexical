@@ -46,7 +46,7 @@ object OpToPigment : ConstMediaAction {
 				else -> null
 			}
 			else -> null
-		} ?: throw MishapInvalidIota.of(args[0], 0, "to_pigment")
+		} ?: throw MishapInvalidIota.of(args[0], 0, "containing_pigment")
 
 		return pigment.asActionResult
 	}

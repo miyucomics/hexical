@@ -24,7 +24,7 @@ object OpConjureFlora : SpellAction {
 		val position = args.getBlockPos(0, argc)
 		env.assertPosInRange(position)
 
-		val recipe = ConjureFloraHook.getRecipe(env.world, args.getBlockType(1, argc)) ?: throw MishapInvalidIota.of(args[1], 0, "conjurable_flora_id")
+		val recipe = ConjureFloraHook.getRecipe(env.world, args.getBlockType(1, argc)) ?: throw MishapInvalidIota.of(args[1], 0, "conjurable_flora_type")
 
 		if (env.world.getBlockState(position).isIn(BlockTags.FLOWER_POTS) && FlowerPotBlock.CONTENT_TO_POTTED.contains(recipe.state.block))
 			return SpellAction.Result(PotPlant(position, recipe.state), recipe.cost, listOf(ParticleSpray.cloud(Vec3d.ofCenter(position), 1.0)))
