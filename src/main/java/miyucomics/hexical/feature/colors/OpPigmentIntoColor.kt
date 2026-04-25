@@ -1,4 +1,4 @@
-package miyucomics.hexical.feature.pigment
+package miyucomics.hexical.feature.colors
 
 import at.petrak.hexcasting.api.casting.asActionResult
 import at.petrak.hexcasting.api.casting.castables.ConstMediaAction
@@ -6,10 +6,11 @@ import at.petrak.hexcasting.api.casting.eval.CastingEnvironment
 import at.petrak.hexcasting.api.casting.getDouble
 import at.petrak.hexcasting.api.casting.getVec3
 import at.petrak.hexcasting.api.casting.iota.Iota
+import miyucomics.hexical.feature.pigment.getPigment
 import net.minecraft.util.math.ColorHelper
 import net.minecraft.util.math.Vec3d
 
-object OpSamplePigment : ConstMediaAction {
+object OpPigmentIntoColor : ConstMediaAction {
 	override val argc = 3
 	override fun execute(args: List<Iota>, env: CastingEnvironment): List<Iota> {
 		val pigment = args.getPigment(0, argc)
