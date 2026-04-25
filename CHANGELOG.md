@@ -7,7 +7,7 @@
     - copper - programmed with a pattern, when that pattern is cast, it pushes the iotas it was given to the stack
     - iron - programmed with a pattern, when that pattern is cast, the casting engine will cast its given hex
     - gold - programmed with a pattern, when any pattern prefixed with it is cast, the casting engine will cast its given hex with the offending pattern on the stack
-    - netherite - programmed with a pattern, when any pattern uncaught by the previous variants is cast, the casting engine will cast its hex with the offending pattern on the stack
+    - netherite - when any iota uncaught by the previous variants is cast, the casting engine will cast its hex with the offending pattern on the stack
 - added strands
   - like specks but for drawing 2D lines specifically
   - specks will now only be used to render the iota text, jsut as it appears on the stack
@@ -55,7 +55,6 @@
 - added ability to use phials in wristpocket
 - added Squawk spell for fun - play mob sounds
 - added Confetti spell for fun - creates a bang and confetti particles in either a certain direction or in a radius
-- added media log - a strange item useful for debugging hexes in staves and casting devices
 - added Sentinel Bed from HexGloop - always have ambit inside it
 - added rotation spells for blocks and entities
 - added periwinkle, a flower that can only be created via Hexcasting
@@ -75,7 +74,6 @@
 - added Hex Gummies from HexGloop to complement the other conjurable edibles
 - added Charm - highly overpowered great spell that lets you turn any item into a cypher
 - added Casting Carpet - carpet that boosts your ambit a little
-- added pattern to test if an item stack has an autograph
 - added pattern to check if an item has been autographed by a specific person
 - added ability to read from hexburst with Scribe's Gambit or Chronicler's Gambit, which consumes the hexburst
 - added Chronicler's support for meshes and specks; replaces the old tangle purification, weave mesh, and iota speck spells
@@ -83,11 +81,13 @@
 - added depowered and powered textures for arch lamps to distinguish at an instant
 - added many specialized Patchouli pages for some of the spells
 - added personal inventory management spells to eject, pull in, and move around items in your inventory slot
+- added coloring chapter to collect various color vector manipulation patterns and color-dependent spells
 - changed Displace to cost half a dust rather than free, people were making worldwide circles which was mildly scary
 - changed media jar
   - custom recipe type to transmute items with media inside the jar, can be done in-world, via hopper, or by using it in your inventory like a bundle
   - added beautiful lava lamp shader to media jars
   - changed it to have a bigger collision and model
+- changed Autograph to disappear when Erase Item is cast, removed Unautograph spell
 - changed players to store wristpocket, evocation, and such data rather than stashing it in a global state
 - changed Wristpocket Reflection to return an item stack
 - changed hex candles to not be extinguished by water
@@ -105,6 +105,7 @@
 - changed cost of both hexburst and hextito conjuration to half a dust
 - changed various patterns to be more 'reasonable' now that I have more sensible pattern design
 - fixed bug where Chromatic Purification breaks for vectors
+- fixed bug where Dye spell would void shulkers
 - fixed bug where grimoire does not work when not in the hotbar, now it can be used in the inventory as well as ender chest
 - fixed lack of cost in Mage Hand documentation
 - fixed bug where Fireball would fly off in some random direction
