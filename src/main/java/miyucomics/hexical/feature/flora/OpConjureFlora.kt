@@ -24,19 +24,20 @@ object OpConjureFlora : SpellAction {
 		val position = args.getBlockPos(0, argc)
 		env.assertPosInRange(position)
 
-		val recipe = ConjureFloraHook.getRecipe(env.world, args.getBlockType(1, argc)) ?: throw MishapInvalidIota.of(args[1], 0, "conjurable_flora_type")
+		val block = args.getBlockType(1, argc)
+		val cost = ConjureFloraUtils.CONJURABLE_FLORA[block] ?:  throw MishapInvalidIota.of(args[1], 0, "conjurable_flora_type")
 
-		if (env.world.getBlockState(position).isIn(BlockTags.FLOWER_POTS) && FlowerPotBlock.CONTENT_TO_POTTED.contains(recipe.state.block))
-			return SpellAction.Result(PotPlant(position, recipe.state), recipe.cost, listOf(ParticleSpray.cloud(Vec3d.ofCenter(position), 1.0)))
+		if (env.world.getBlockState(position).isIn(BlockTags.FLOWER_POTS) && FlowerPotBlock.CONTENT_TO_POTTED.contains(block))
+			return SpellAction.Result(PotPlant(position, block.defaultState), cost, listOf(ParticleSpray.cloud(Vec3d.ofCenter(position), 1.0)))
 
 		if (!env.world.getBlockState(position).isReplaceable)
 			throw MishapBadBlock.of(position, "flower_spawnable")
-		if (recipe.state.properties.contains(TallPlantBlock.HALF) && !env.world.getBlockState(position.up()).isReplaceable)
+		if (block.defaultState.properties.contains(TallPlantBlock.HALF) && !env.world.getBlockState(position.up()).isReplaceable)
 			throw MishapBadBlock.of(position.up(), "flower_spawnable")
 		if (!env.world.getBlockState(position.down()).isSideSolidFullSquare(env.world, position.down(), Direction.UP))
 			throw MishapBadBlock.of(position.down(), "solid_platform")
 
-		return SpellAction.Result(GroundPlant(position, recipe.state), recipe.cost, listOf(ParticleSpray.cloud(Vec3d.ofCenter(position), 1.0)))
+		return SpellAction.Result(GroundPlant(position, block.defaultState), cost, listOf(ParticleSpray.cloud(Vec3d.ofCenter(position), 1.0)))
 	}
 
 	private data class GroundPlant(val position: BlockPos, val flower: BlockState) : RenderedSpell {
