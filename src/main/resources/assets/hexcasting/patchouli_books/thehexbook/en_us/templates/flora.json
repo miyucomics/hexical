@@ -1,4 +1,5 @@
 {
+	"processor": "miyucomics.hexical.feature.patchouli.FloraProcessor",
 	"components": [
 		{
 			"type": "patchouli:header",
@@ -20,7 +21,7 @@
 		},
 		{
 			"type": "patchouli:text",
-			"text": "#cost",
+			"text": "#cost_text",
 			"x": 20,
 			"y": 52
 		},
