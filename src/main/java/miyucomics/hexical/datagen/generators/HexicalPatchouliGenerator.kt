@@ -49,7 +49,7 @@ class HexicalPatchouliGenerator(val output: FabricDataOutput) : DataProvider {
 			patternPage("hexical:conjure_flora", "vector, identifier", "", "hexical.page.conjure_flora.summary")
 			textPage("hexical.page.conjure_flora.description")
 			textPage("hexical.page.conjure_flora.0")
-			extraPages(FloraProvider.recipePages)
+			extraPages(FloraProvider.patchouliPages)
 		}, "patterns/spells", "conjure_flora")
 	}
 
