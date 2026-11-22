@@ -21,7 +21,7 @@
 		},
 		{
 			"type": "patchouli:text",
-			"text": "#cost",
+			"text": "#cost_text",
 			"x": 20,
 			"y": 52
 		},

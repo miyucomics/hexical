@@ -16,23 +16,18 @@ import miyucomics.hexical.feature.dyeing.DyeIota
 import miyucomics.hexical.feature.dyeing.getColoredDye
 import miyucomics.hexpose.iotas.getItemType
 import net.minecraft.entity.ItemEntity
-import net.minecraft.entity.LivingEntity
 import net.minecraft.entity.player.PlayerEntity
 import net.minecraft.item.DyeItem
 import net.minecraft.item.ItemStack
-import ram.talia.moreiotas.api.casting.iota.ItemStackIota
 import ram.talia.moreiotas.api.casting.iota.ItemTypeIota
-import ram.talia.moreiotas.api.getItemStack
 
 object OpToPigment : ConstMediaAction {
 	override val argc = 1
 	override fun execute(args: List<Iota>, env: CastingEnvironment): List<Iota> {
-		if (env.castingEntity == null)
-			throw MishapBadCaster()
-		val caster = env.castingEntity as LivingEntity
+		val casterUUID = env.castingEntity?.uuid ?: throw MishapBadCaster()
 
-		val colorizer = when (args[0]) {
-			is DyeIota -> FrozenPigment(ItemStack(HexItems.DYE_PIGMENTS[args.getColoredDye(0, argc)]), caster.uuid)
+		val pigment = when (args[0]) {
+			is DyeIota -> FrozenPigment(ItemStack(HexItems.DYE_PIGMENTS[args.getColoredDye(0, argc)]), casterUUID)
 			is EntityIota -> {
 				when (val entity = args.getEntity(0, argc)) {
 					is PlayerEntity -> IXplatAbstractions.INSTANCE.getPigment(entity)
@@ -40,33 +35,19 @@ object OpToPigment : ConstMediaAction {
 						val item = args.getItemEntity(0, argc)
 						env.assertEntityInRange(item)
 						val stack = item.stack
-						if (stack.item is PigmentItem)
-							FrozenPigment(stack, caster.uuid)
-						else
-							null
+						if (stack.item is PigmentItem) FrozenPigment(stack, casterUUID) else null
 					}
 					else -> null
 				}
 			}
 			is ItemTypeIota -> when (val item = args.getItemType(0, argc)) {
-				is PigmentItem -> FrozenPigment(ItemStack(item), caster.uuid)
-				is DyeItem -> FrozenPigment(ItemStack(HexItems.DYE_PIGMENTS[item.color]), caster.uuid)
+				is DyeItem -> FrozenPigment(ItemStack(HexItems.DYE_PIGMENTS[item.color]), casterUUID)
+				is PigmentItem -> FrozenPigment(ItemStack(item), casterUUID)
 				else -> null
 			}
-			is ItemStackIota -> {
-				val stack = args.getItemStack(0, argc)
-				when (stack.item) {
-					is PigmentItem -> FrozenPigment(stack, caster.uuid)
-					is DyeItem -> FrozenPigment(ItemStack(HexItems.DYE_PIGMENTS[(stack.item as DyeItem).color]), caster.uuid)
-					else -> null
-				}
-			}
 			else -> null
-		}
+		} ?: throw MishapInvalidIota.of(args[0], 0, "containing_pigment")
 
-		if (colorizer == null)
-			throw MishapInvalidIota.of(args[0], 0, "to_pigment")
-
-		return listOf(PigmentIota(colorizer))
+		return pigment.asActionResult
 	}
 }

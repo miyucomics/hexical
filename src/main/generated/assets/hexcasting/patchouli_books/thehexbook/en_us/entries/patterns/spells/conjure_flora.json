@@ -22,301 +22,351 @@
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/pink_petals",
+      "block": "minecraft:pink_petals",
+      "cost": 2500,
       "text": "hexical.page.flora.pink_petals",
       "title": "block.minecraft.pink_petals"
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/grass",
+      "block": "minecraft:grass",
+      "cost": 3000,
       "text": "hexical.page.flora.grass",
       "title": "block.minecraft.grass"
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/tall_grass",
+      "block": "minecraft:tall_grass",
+      "cost": 3000,
       "text": "hexical.page.flora.tall_grass",
       "title": "block.minecraft.tall_grass"
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/fern",
+      "block": "minecraft:fern",
+      "cost": 3500,
       "text": "hexical.page.flora.fern",
       "title": "block.minecraft.fern"
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/large_fern",
+      "block": "minecraft:large_fern",
+      "cost": 3500,
       "text": "hexical.page.flora.large_fern",
       "title": "block.minecraft.large_fern"
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/nether_sprouts",
+      "block": "minecraft:nether_sprouts",
+      "cost": 3500,
       "text": "hexical.page.flora.nether_sprouts",
       "title": "block.minecraft.nether_sprouts"
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/seagrass",
+      "block": "minecraft:seagrass",
+      "cost": 3500,
       "text": "hexical.page.flora.seagrass",
       "title": "block.minecraft.seagrass"
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/dandelion",
+      "block": "minecraft:dandelion",
+      "cost": 5000,
       "text": "hexical.page.flora.dandelion",
       "title": "block.minecraft.dandelion"
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/poppy",
+      "block": "minecraft:poppy",
+      "cost": 5000,
       "text": "hexical.page.flora.poppy",
       "title": "block.minecraft.poppy"
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/blue_orchid",
+      "block": "minecraft:blue_orchid",
+      "cost": 5000,
       "text": "hexical.page.flora.blue_orchid",
       "title": "block.minecraft.blue_orchid"
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/allium",
+      "block": "minecraft:allium",
+      "cost": 5000,
       "text": "hexical.page.flora.allium",
       "title": "block.minecraft.allium"
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/azure_bluet",
+      "block": "minecraft:azure_bluet",
+      "cost": 5000,
       "text": "hexical.page.flora.azure_bluet",
       "title": "block.minecraft.azure_bluet"
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/red_tulip",
+      "block": "minecraft:red_tulip",
+      "cost": 5000,
       "text": "hexical.page.flora.red_tulip",
       "title": "block.minecraft.red_tulip"
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/pink_tulip",
+      "block": "minecraft:pink_tulip",
+      "cost": 5000,
       "text": "hexical.page.flora.pink_tulip",
       "title": "block.minecraft.pink_tulip"
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/orange_tulip",
+      "block": "minecraft:orange_tulip",
+      "cost": 5000,
       "text": "hexical.page.flora.orange_tulip",
       "title": "block.minecraft.orange_tulip"
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/white_tulip",
+      "block": "minecraft:white_tulip",
+      "cost": 5000,
       "text": "hexical.page.flora.white_tulip",
       "title": "block.minecraft.white_tulip"
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/oxeye_daisy",
+      "block": "minecraft:oxeye_daisy",
+      "cost": 5000,
       "text": "hexical.page.flora.oxeye_daisy",
       "title": "block.minecraft.oxeye_daisy"
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/cornflower",
+      "block": "minecraft:cornflower",
+      "cost": 5000,
       "text": "hexical.page.flora.cornflower",
       "title": "block.minecraft.cornflower"
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/lily_of_the_valley",
+      "block": "minecraft:lily_of_the_valley",
+      "cost": 5000,
       "text": "hexical.page.flora.lily_of_the_valley",
       "title": "block.minecraft.lily_of_the_valley"
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/sunflower",
+      "block": "minecraft:sunflower",
+      "cost": 5000,
       "text": "hexical.page.flora.sunflower",
       "title": "block.minecraft.sunflower"
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/rose_bush",
+      "block": "minecraft:rose_bush",
+      "cost": 5000,
       "text": "hexical.page.flora.rose_bush",
       "title": "block.minecraft.rose_bush"
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/peony",
+      "block": "minecraft:peony",
+      "cost": 5000,
       "text": "hexical.page.flora.peony",
       "title": "block.minecraft.peony"
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/lilac",
+      "block": "minecraft:lilac",
+      "cost": 5000,
       "text": "hexical.page.flora.lilac",
       "title": "block.minecraft.lilac"
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/kelp",
+      "block": "minecraft:kelp",
+      "cost": 5000,
       "text": "hexical.page.flora.kelp",
       "title": "block.minecraft.kelp"
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/red_mushroom",
+      "block": "minecraft:red_mushroom",
+      "cost": 6000,
       "text": "hexical.page.flora.red_mushroom",
       "title": "block.minecraft.red_mushroom"
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/brown_mushroom",
+      "block": "minecraft:brown_mushroom",
+      "cost": 6000,
       "text": "hexical.page.flora.brown_mushroom",
       "title": "block.minecraft.brown_mushroom"
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/crimson_fungus",
+      "block": "minecraft:crimson_fungus",
+      "cost": 6000,
       "text": "hexical.page.flora.crimson_fungus",
       "title": "block.minecraft.crimson_fungus"
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/warped_fungus",
+      "block": "minecraft:warped_fungus",
+      "cost": 6000,
       "text": "hexical.page.flora.warped_fungus",
       "title": "block.minecraft.warped_fungus"
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/crimson_roots",
+      "block": "minecraft:crimson_roots",
+      "cost": 6000,
       "text": "hexical.page.flora.crimson_roots",
       "title": "block.minecraft.crimson_roots"
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/warped_roots",
+      "block": "minecraft:warped_roots",
+      "cost": 6000,
       "text": "hexical.page.flora.warped_roots",
       "title": "block.minecraft.warped_roots"
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/sea_pickle",
+      "block": "minecraft:sea_pickle",
+      "cost": 6000,
       "text": "hexical.page.flora.sea_pickle",
       "title": "block.minecraft.sea_pickle"
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/small_dripleaf",
+      "block": "minecraft:small_dripleaf",
+      "cost": 7000,
       "text": "hexical.page.flora.small_dripleaf",
       "title": "block.minecraft.small_dripleaf"
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/big_dripleaf",
+      "block": "minecraft:big_dripleaf",
+      "cost": 7000,
       "text": "hexical.page.flora.big_dripleaf",
       "title": "block.minecraft.big_dripleaf"
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/dead_bush",
+      "block": "minecraft:dead_bush",
+      "cost": 7500,
       "text": "hexical.page.flora.dead_bush",
       "title": "block.minecraft.dead_bush"
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/nether_wart",
+      "block": "minecraft:nether_wart",
+      "cost": 7500,
       "text": "hexical.page.flora.nether_wart",
       "title": "block.minecraft.nether_wart"
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/periwinkle",
+      "block": "hexical:periwinkle",
+      "cost": 10000,
       "text": "hexical.page.flora.periwinkle",
       "title": "block.hexical.periwinkle"
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/torchflower",
+      "block": "minecraft:torchflower",
+      "cost": 15000,
       "text": "hexical.page.flora.torchflower",
       "title": "block.minecraft.torchflower"
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/pitcher_plant",
+      "block": "minecraft:pitcher_plant",
+      "cost": 15000,
       "text": "hexical.page.flora.pitcher_plant",
       "title": "block.minecraft.pitcher_plant"
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/bamboo",
+      "block": "minecraft:bamboo",
+      "cost": 50000,
       "text": "hexical.page.flora.bamboo",
       "title": "block.minecraft.bamboo"
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/acacia_sapling",
+      "block": "minecraft:acacia_sapling",
+      "cost": 50000,
       "text": "hexical.page.flora.acacia_sapling",
       "title": "block.minecraft.acacia_sapling"
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/birch_sapling",
+      "block": "minecraft:birch_sapling",
+      "cost": 50000,
       "text": "hexical.page.flora.birch_sapling",
       "title": "block.minecraft.birch_sapling"
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/cherry_sapling",
+      "block": "minecraft:cherry_sapling",
+      "cost": 50000,
       "text": "hexical.page.flora.cherry_sapling",
       "title": "block.minecraft.cherry_sapling"
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/dark_oak_sapling",
+      "block": "minecraft:dark_oak_sapling",
+      "cost": 50000,
       "text": "hexical.page.flora.dark_oak_sapling",
       "title": "block.minecraft.dark_oak_sapling"
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/jungle_sapling",
+      "block": "minecraft:jungle_sapling",
+      "cost": 50000,
       "text": "hexical.page.flora.jungle_sapling",
       "title": "block.minecraft.jungle_sapling"
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/oak_sapling",
+      "block": "minecraft:oak_sapling",
+      "cost": 50000,
       "text": "hexical.page.flora.oak_sapling",
       "title": "block.minecraft.oak_sapling"
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/spruce_sapling",
+      "block": "minecraft:spruce_sapling",
+      "cost": 50000,
       "text": "hexical.page.flora.spruce_sapling",
       "title": "block.minecraft.spruce_sapling"
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/mangrove_propagule",
+      "block": "minecraft:mangrove_propagule",
+      "cost": 50000,
       "text": "hexical.page.flora.mangrove_propagule",
       "title": "block.minecraft.mangrove_propagule"
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/sugar_cane",
+      "block": "minecraft:sugar_cane",
+      "cost": 50000,
       "text": "hexical.page.flora.sugar_cane",
       "title": "block.minecraft.sugar_cane"
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/wither_rose",
+      "block": "minecraft:wither_rose",
+      "cost": 100000,
       "text": "hexical.page.flora.wither_rose",
       "title": "block.minecraft.wither_rose"
     },
     {
       "type": "hexcasting:flora",
-      "recipe": "hexical:flora/cactus",
+      "block": "minecraft:cactus",
+      "cost": 100000,
       "text": "hexical.page.flora.cactus",
       "title": "block.minecraft.cactus"
     }

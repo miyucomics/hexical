@@ -1,7 +1,6 @@
 package miyucomics.hexical.datagen.generators
 
 import at.petrak.hexcasting.common.lib.HexItems
-import miyucomics.hexical.datagen.providers.FloraProvider
 import miyucomics.hexical.datagen.providers.TransmutationProvider
 import miyucomics.hexical.init.HexicalBlocks
 import miyucomics.hexical.init.HexicalItems
@@ -34,7 +33,6 @@ class HexicalRecipeGenerator(generator: FabricDataOutput) : FabricRecipeProvider
 				.offerTo(exporter, Identifier("carpeted_pedestal/${Registries.ITEM.getId(it).path}"))
 		}
 
-		FloraProvider.recipeJsons.forEach(exporter::accept)
 		TransmutationProvider.recipeJsons.forEach(exporter::accept)
 	}
 }

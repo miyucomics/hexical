@@ -1,0 +1,30 @@
+{
+  "parent": "hexical:root",
+  "criteria": {
+    "transition_sheep": {
+      "conditions": {},
+      "trigger": "hexical:transition_sheep"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.hexical.transition_sheep.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "minecraft:totem_of_undying"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.hexical.transition_sheep.title"
+    }
+  },
+  "requirements": [
+    [
+      "transition_sheep"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

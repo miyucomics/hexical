@@ -1,32 +1,36 @@
 package miyucomics.hexical.datagen.providers
 
-import at.petrak.hexcasting.common.recipe.ingredient.StateIngredientHelper
 import com.google.gson.JsonObject
 import miyucomics.hexical.HexicalMain
-import miyucomics.hexical.feature.flora.ConjureFloraSerializer
 import miyucomics.hexical.init.HexicalBlocks
 import net.minecraft.block.Block
 import net.minecraft.block.Blocks
-import net.minecraft.data.server.recipe.RecipeJsonProvider
-import net.minecraft.recipe.RecipeSerializer
+import net.minecraft.data.DataOutput
+import net.minecraft.data.DataProvider
+import net.minecraft.data.DataWriter
 import net.minecraft.registry.Registries
-import net.minecraft.util.Identifier
+import java.util.concurrent.CompletableFuture
 
 object FloraProvider {
-	val recipeJsons = mutableListOf<FloraJsonGenerator>()
-	val recipePages = mutableListOf<JsonObject>()
+	lateinit var task: (DataWriter, DataOutput) -> CompletableFuture<*>
+	val patchouliPages = mutableListOf<JsonObject>()
 
 	fun init() {
+		val data = JsonObject()
 		defaultRecipes.forEach { (flower, cost) ->
+			val id = Registries.BLOCK.getId(flower).toString()
 			val name = Registries.BLOCK.getId(flower).path
-			recipeJsons.add(FloraJsonGenerator(HexicalMain.id("flora/$name"), flower, cost))
-			recipePages.add(JsonObject().apply {
+			data.addProperty(id, cost)
+			patchouliPages.add(JsonObject().apply {
 				addProperty("type", "hexcasting:flora")
-				addProperty("recipe", "hexical:flora/$name")
 				addProperty("title", flower.translationKey)
+				addProperty("block", id)
+				addProperty("cost", cost)
 				addProperty("text", "hexical.page.flora.$name")
 			})
 		}
+
+		task = { writer, output -> DataProvider.writeToPath(writer, data, output.getResolver(DataOutput.OutputType.DATA_PACK, "flora").resolve(HexicalMain.id("default"), "json")) }
 	}
 
 	val defaultRecipes: Map<Block, Long> = mapOf(
@@ -90,16 +94,4 @@ object FloraProvider {
 		Blocks.WITHER_ROSE to 100000,
 		Blocks.CACTUS to 100000
 	)
-}
-
-class FloraJsonGenerator(private val id: Identifier, private val flower: Block, private val cost: Long) : RecipeJsonProvider {
-	override fun serialize(json: JsonObject) {
-		json.addProperty("cost", cost)
-		json.add("block", StateIngredientHelper.serializeBlockState(flower.defaultState))
-	}
-
-	override fun getRecipeId(): Identifier = id
-	override fun getSerializer(): RecipeSerializer<*> = ConjureFloraSerializer.INSTANCE
-	override fun toAdvancementJson(): JsonObject? = null
-	override fun getAdvancementId(): Identifier? = null
 }

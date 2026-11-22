@@ -73,7 +73,7 @@
 			"type": "hexcasting:pattern",
 			"op_id": "hexical:stonecut",
 			"anchor": "hexical:stonecut",
-			"input": "item entity, identifier",
+			"input": "item entity, item type",
 			"output": "",
 			"text": "hexical.page.stonecut.summary"
 		},

@@ -18,7 +18,6 @@ import miyucomics.hexical.feature.akashic_shelf.OpReadAkashicShelf
 import miyucomics.hexical.feature.akashic_shelf.OpWriteAkashicShelf
 import miyucomics.hexical.feature.autograph.OpAutograph
 import miyucomics.hexical.feature.autograph.OpHasAutograph
-import miyucomics.hexical.feature.autograph.OpUnautograph
 import miyucomics.hexical.feature.block_mimicry.OpCook
 import miyucomics.hexical.feature.block_mimicry.OpDispense
 import miyucomics.hexical.feature.block_mimicry.OpPiston
@@ -27,6 +26,8 @@ import miyucomics.hexical.feature.charming.OpCharmItem
 import miyucomics.hexical.feature.charming.OpDischarmItem
 import miyucomics.hexical.feature.charming.OpReadCharmedProxy
 import miyucomics.hexical.feature.charming.OpWriteCharmedProxy
+import miyucomics.hexical.feature.colors.OpDyeIntoColor
+import miyucomics.hexical.feature.colors.OpPigmentIntoColor
 import miyucomics.hexical.feature.confection.OpConjureGummy
 import miyucomics.hexical.feature.confection.OpConjureHexburst
 import miyucomics.hexical.feature.confection.OpConjureHextito
@@ -37,7 +38,6 @@ import miyucomics.hexical.feature.dda.OpDda
 import miyucomics.hexical.feature.driver_dot.OpProgramDriver
 import miyucomics.hexical.feature.dyeing.actions.OpDye
 import miyucomics.hexical.feature.dyeing.actions.OpGetDye
-import miyucomics.hexical.feature.dyeing.actions.OpTranslateDye
 import miyucomics.hexical.feature.evocation.OpGetEvocation
 import miyucomics.hexical.feature.evocation.OpSetEvocation
 import miyucomics.hexical.feature.flora.OpConjureFlora
@@ -69,7 +69,6 @@ import miyucomics.hexical.feature.personal_inventory.OpAbsorbItem
 import miyucomics.hexical.feature.personal_inventory.OpExpelItem
 import miyucomics.hexical.feature.personal_inventory.OpListPossessions
 import miyucomics.hexical.feature.personal_inventory.OpMoveItem
-import miyucomics.hexical.feature.pigment.OpSamplePigment
 import miyucomics.hexical.feature.pigment.OpTakeOnPigment
 import miyucomics.hexical.feature.pigment.OpToPigment
 import miyucomics.hexical.feature.prestidigitation.OpPrestidigitation
@@ -82,7 +81,7 @@ import miyucomics.hexical.feature.shader.OpShader
 import miyucomics.hexical.feature.sparkle.OpSparkle
 import miyucomics.hexical.feature.specialized_breaking.OpBreakFortune
 import miyucomics.hexical.feature.specialized_breaking.OpBreakSilk
-import miyucomics.hexical.feature.specklike.actions.*
+import miyucomics.hexical.feature.specklike.general.*
 import miyucomics.hexical.feature.specklike.mesh.OpConjureMesh
 import miyucomics.hexical.feature.specklike.speck.OpConjureSpeck
 import miyucomics.hexical.feature.specklike.strand.OpConjureStrand
@@ -179,17 +178,19 @@ object HexicalActions {
 		register("clear_shelf", "edeedade", HexDir.SOUTH_WEST, OpClearAkashicShelf)
 
 		register("autograph", "eeeeeww", HexDir.WEST, OpAutograph)
-		register("unautograph", "wwqqqqq", HexDir.NORTH_EAST, OpUnautograph)
 		register("has_autograph", "wwqqqqqaw", HexDir.NORTH_EAST, OpHasAutograph)
 
-		register("get_dye", "weedwa", HexDir.NORTH_EAST, OpGetDye)
-		register("dye", "dwaqqw", HexDir.NORTH_WEST, OpDye)
-		register("translate_dye", "wdwwaawwewdwwewwdwwe", HexDir.EAST, OpTranslateDye)
+		register("dye_to_color", "wdwwaawwewdwwewwdwwe", HexDir.EAST, OpDyeIntoColor)
+		register("pigment_to_color", "edewqaqqqqqwqqq", HexDir.SOUTH_EAST, OpPigmentIntoColor)
+		register("sparkle", "dqa", HexDir.NORTH_EAST, OpSparkle)
+		register("zap", "aedwaqd", HexDir.SOUTH_WEST, OpZap)
+
+		register("get_dye", "dwaqqw", HexDir.NORTH_WEST, OpGetDye)
+		register("dye", "weedwa", HexDir.NORTH_EAST, OpDye)
 
 		register("magic_missile", "qaqww", HexDir.WEST, OpMagicMissile)
 
 		register("to_pigment", "aqwedeweeeewweeew", HexDir.NORTH_WEST, OpToPigment)
-		register("sample_pigment", "edewqaqqqqqwqqq", HexDir.SOUTH_EAST, OpSamplePigment)
 		register("take_on_pigment", "weeeweeqeeeewqaqweeee", HexDir.EAST, OpTakeOnPigment)
 
 		register("mage_hand", "dqq", HexDir.NORTH_WEST, OpMageHand)
@@ -204,8 +205,6 @@ object HexicalActions {
 
 		register("conjure_flora", "weqqqqqwaeaeaeaeaea", HexDir.NORTH_EAST, OpConjureFlora)
 
-		register("sparkle", "dqa", HexDir.NORTH_EAST, OpSparkle)
-		register("zap", "aedwaqd", HexDir.SOUTH_WEST, OpZap)
 		register("confetti", "awddeqaedd", HexDir.EAST, OpConfetti)
 		register("vibration", "wwawawwd", HexDir.EAST, OpVibrate)
 		register("jailbreak", "wwaqqqqqeqdedwqeaeqwdedwqeaeq", HexDir.EAST, OpJailbreakDevice)
